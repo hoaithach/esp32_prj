@@ -1,0 +1,11 @@
+# clangd đọc compile_commands.json do ESP-IDF tạo ra sau khi build.
+# Mặc định dùng app clock; đang làm app khác thì đổi đường dẫn (vd. apps/board_test/build).
+CompileFlags:
+  CompilationDatabase: apps/clock/build
+  Remove:
+    - -mlongcalls
+    - -fno-shrink-wrap
+    - -fstrict-volatile-bitfields
+    - -fno-tree-switch-conversion
+    - -mtext-section-literals
+    - -mdisable-hardware-atomics

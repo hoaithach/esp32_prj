@@ -1,0 +1,17 @@
+---
+description: Quy ước code cho esp32_prj (ESP32-S3, ESP-IDF, C++)
+globs:
+alwaysApply: true
+---
+
+- Target: ESP32-S3-DevKitC-1 N16R8 (16 MB flash, 8 MB Octal PSRAM). Framework: ESP-IDF 5.x. KHÔNG dùng Arduino.
+- Ngôn ngữ: Modern C++ (C++20). RAII cho mọi tài nguyên; không dùng new/delete thô; class giữ tài nguyên thì cấm copy.
+- Không dùng exception (ESP-IDF mặc định tắt). Lỗi trả về bằng bool / esp_err_t / std::optional.
+- Phân tầng: apps → services → drivers → os / bsp. Không gọi ngược lên.
+- App KHÔNG gọi trực tiếp gpio_*, i2s_*, spi_*. Mọi số GPIO chỉ nằm trong bsp/include/bsp/board_pins.hpp.
+- Dùng API driver thế hệ mới của ESP-IDF 5: driver/i2s_std.h, esp_lcd, esp_driver_gpio. Không dùng API I2S/ADC cũ đã deprecated.
+- FreeRTOS: dùng os::Queue<T> và os::Task thay cho API C thô. ISR chỉ đẩy sự kiện vào queue.
+- Namespace: bsp, os, drivers, services, apps. Header đặt dưới include/<tầng>/.
+- Mỗi component khai báo đúng REQUIRES / PRIV_REQUIRES. Component ngoài khai báo trong idf_component.yml.
+- Tra cứu API ESP-IDF qua tài liệu chính thức (MCP Espressif docs nếu có). Không bịa tên hàm.
+- Giải thích ngắn bằng tiếng Việt cho mỗi thay đổi; người viết đang học C++ nên ưu tiên code dễ đọc.

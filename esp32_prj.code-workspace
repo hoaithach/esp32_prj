@@ -1,0 +1,18 @@
+{
+  "folders": [
+    { "name": "app: board_test", "path": "apps/board_test" },
+    { "name": "app: clock", "path": "apps/clock" },
+    { "name": "esp32_prj", "path": "." }
+  ],
+  "settings": {
+    "clangd.arguments": [
+      "--background-index",
+      "--header-insertion=never",
+      "--query-driver=C:/Espressif/tools/**/xtensa-esp32s3-elf-*"
+    ],
+    "files.exclude": {
+      "**/build": true,
+      "**/managed_components": true
+    }
+  }
+}

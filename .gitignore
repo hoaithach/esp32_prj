@@ -1,0 +1,19 @@
+# Thư mục build của từng app
+build/
+**/build/
+
+# sdkconfig sinh ra từ sdkconfig.defaults (giữ sdkconfig.defaults trong git)
+sdkconfig
+sdkconfig.old
+
+# Component tải từ Component Registry (giữ dependencies.lock trong git)
+managed_components/
+
+# Editor
+.vscode/
+.cache/
+*.swp
+
+# Bản code cũ để tham khảo khi tự viết lại
+*_temp
+*_tmp
