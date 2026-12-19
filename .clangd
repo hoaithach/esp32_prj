@@ -2,6 +2,7 @@
 # Mặc định dùng app clock; đang làm app khác thì đổi đường dẫn (vd. apps/board_test/build).
 CompileFlags:
   CompilationDatabase: apps/clock/build
+  # Các cờ chỉ GCC của ESP32 hiểu, clangd không hiểu.
   Remove:
     - -mlongcalls
     - -fno-shrink-wrap
@@ -9,3 +10,21 @@ CompileFlags:
     - -fno-tree-switch-conversion
     - -mtext-section-literals
     - -mdisable-hardware-atomics
+  Add:
+    # Báo cho header của ESP-IDF biết đây là chip Xtensa (ESP32-S3).
+    - -D__XTENSA__
+    # Không dùng thư viện chuẩn của máy tính, chỉ dùng của trình biên dịch ESP32 bên dưới.
+    - -nostdinc
+    - -nostdinc++
+    # Đổi phiên bản ESP-IDF hoặc đổi máy thì sửa lại các đường dẫn này.
+    - -isystemC:/Espressif/tools/xtensa-esp-elf/esp-14.4.0_20261030/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.4.0
+    - -isystemC:/Espressif/tools/xtensa-esp-elf/esp-14.4.0_20261030/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.4.0/xtensa-esp-elf/esp32s3
+    - -isystemC:/Espressif/tools/xtensa-esp-elf/esp-14.4.0_20261030/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.4.0/backward
+    - -isystemC:/Espressif/tools/xtensa-esp-elf/esp-14.4.0_20261030/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.4.0/include
+    - -isystemC:/Espressif/tools/xtensa-esp-elf/esp-14.4.0_20261030/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.4.0/include-fixed
+    - -isystemC:/Espressif/tools/xtensa-esp-elf/esp-14.4.0_20261030/xtensa-esp-elf/xtensa-esp-elf/include
+
+Diagnostics:
+  # FreeRTOS.h bắt buộc đứng trước task.h / queue.h dù không dùng trực tiếp,
+  # nên tắt cảnh báo "include thừa" để không xoá nhầm.
+  UnusedIncludes: None
