@@ -17,3 +17,7 @@ managed_components/
 # Bản code cũ để tham khảo khi tự viết lại
 *_temp
 *_tmp
+
+# Ghi chú cá nhân: chỉ file .md trong docs/ được đưa lên git
+*.md
+!/docs/**/*.md
