@@ -1,5 +1,5 @@
 # clangd đọc compile_commands.json do ESP-IDF tạo ra sau khi build.
-# Mặc định dùng app clock; đang làm app khác thì đổi đường dẫn (vd. apps/board_test/build).
+# Mặc định dùng app clock; đang làm app khác thì đổi đường dẫn (vd. apps/led_blink/build).
 CompileFlags:
   CompilationDatabase: apps/clock/build
   # Các cờ chỉ GCC của ESP32 hiểu, clangd không hiểu.

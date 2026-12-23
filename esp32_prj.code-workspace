@@ -1,6 +1,6 @@
 {
   "folders": [
-    { "name": "app: board_test", "path": "apps/board_test" },
+    { "name": "app: led_blink", "path": "apps/led_blink" },
     { "name": "app: clock", "path": "apps/clock" },
     { "name": "esp32_prj", "path": "." }
   ],
