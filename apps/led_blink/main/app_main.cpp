@@ -6,7 +6,7 @@
 // TODO: include bsp/board_pins.hpp, drivers/status_led.hpp, os/task.hpp
 
 namespace {
-constexpr const char* kTag = "board_test";
+constexpr const char* kTag = "led_blink";
 constexpr const uint32_t kBlinkMs = 1000;
 }
 

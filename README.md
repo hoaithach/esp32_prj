@@ -5,7 +5,7 @@ Một nền dùng chung (bsp / os / drivers / services), phía trên là nhiều
 
 ```
 ┌────────────┐ ┌──────────┐ ┌──────────┐
-│ board_test │ │  clock   │ │  radio…  │   apps/      logic riêng của từng app
+│ led_blink  │ │  clock   │ │  radio…  │   apps/      logic riêng của từng app
 └─────┬──────┘ └────┬─────┘ └────┬─────┘
 ──────┴─────────────┴────────────┴──────
   services / net   IApp · WifiScanner · (Clock, AudioOut, Settings, Ble… sẽ thêm)
@@ -20,7 +20,7 @@ Một nền dùng chung (bsp / os / drivers / services), phía trên là nhiều
 
 | App | Dùng để |
 |---|---|
-| `apps/board_test` | **Chạy đầu tiên.** Kiểm tra lần lượt LED, màn, loa, mic, nút, WiFi; in bảng kết quả |
+| `apps/led_blink` | **Chạy đầu tiên.** Nháy LED RGB trên mạch, để kiểm tra mạch và driver `StatusLed` |
 | `apps/clock` | App mẫu nhỏ: LED đổi màu khi bấm BOOT (mốc M1). Sẽ phát triển thành đồng hồ báo thức |
 
 ## Mở bằng Cursor
@@ -28,37 +28,28 @@ Một nền dùng chung (bsp / os / drivers / services), phía trên là nhiều
 1. Cài ESP-IDF **v5.5.x** bằng EIM (Custom Installation, chip esp32s3, đường dẫn `C:\Espressif`).
 2. Cài extension **ESP-IDF** và **clangd** trong Cursor.
 3. **File → Open Workspace from File…** → chọn `esp32_prj.code-workspace`.
-4. Khi extension hỏi thư mục project, chọn **app: board_test**.
+4. Khi extension hỏi thư mục project, chọn **app: led_blink**.
 5. Thanh trạng thái: chip `esp32s3`, cổng `COMx`, flash method `UART` → bấm **Build, Flash and Monitor** (biểu tượng ngọn lửa).
 
 Hoặc gõ lệnh trong **ESP-IDF Terminal** (`F1` → `ESP-IDF: Open ESP-IDF Terminal`):
 
 ```bash
-cd apps/board_test
+cd apps/led_blink
 idf.py set-target esp32s3      # chỉ cần lần đầu
 idf.py -p COM5 build flash monitor   # đổi COM5 theo Device Manager; thoát monitor: Ctrl+]
 ```
 
 Lần build đầu tự tải component `espressif/led_strip` (cần Internet) và biên dịch toàn bộ ESP-IDF (vài phút).
 
-## board_test chạy thế nào
+## led_blink chạy thế nào
 
-| # | Bài test | Bạn cần làm | Kết quả |
-|---|---|---|---|
-| 1 | Board info | — | PASS nếu flash 16 MB, PSRAM 8 MB |
-| 2 | RGB LED | Nhìn LED: đỏ → xanh lá → xanh dương (2 lần) | CHECK (tự xác nhận) |
-| 3 | Màn ST7789 | Nhìn màn: đỏ, xanh lá, xanh dương, trắng, bàn cờ, viền đỏ 4 cạnh | CHECK |
-| 4 | Loa | Nghe 3 tiếng bíp cao dần | CHECK |
-| 5 | Mic | Im lặng 1 giây, rồi vỗ tay / nói to 4 giây | PASS nếu tiếng to gấp 3 lần tiếng nền |
-| 6 | Nút | Bấm lần lượt BOOT, A (GPIO39), B (GPIO40), mỗi nút có 10 giây | PASS nếu đủ 3 nút |
-| 7 | WiFi | — | PASS nếu quét thấy ít nhất 1 mạng |
+LED RGB trên mạch nháy đỏ đều, mỗi lần bật hoặc tắt in một dòng log.
 
-Cuối cùng log in bảng **SUMMARY**, màn hiện 7 sọc ngang (mỗi sọc một bài test):
-**xanh lá = PASS, vàng = CHECK, đỏ = FAIL**.
-
-Sau đó app vào **chế độ tự do**: nói vào mic → thanh âm lượng trên màn + LED xanh sáng theo; bấm nút bất kỳ → bíp + đổi màu thanh.
-
-Bấm nút **RST** trên mạch để chạy lại từ đầu.
+| Hiện tượng | Ý nghĩa |
+|---|---|
+| LED nháy đều | Mạch, chân LED và driver `StatusLed` đều đúng |
+| Log chạy nhưng LED tắt | Sai chân LED: đổi `CONFIG_BSP_RGB_LED_GPIO` giữa 48 và 38 (xem phần Sự cố) |
+| Log có `Init failed` | Driver không khởi tạo được, đọc mã lỗi trong log |
 
 ## Sơ đồ đấu dây
 
@@ -92,7 +83,7 @@ Không dùng: GPIO35–37 (PSRAM), 19–20 (USB), 43–44 (UART log), 3/45/46 (s
 | Mốc | Việc | Trạng thái |
 |---|---|---|
 | M0–M1 | Log chip, LED, nút qua ISR → queue → task | ✅ |
-| Test | board_test: kiểm tra toàn bộ phần cứng | ✅ |
+| Test | led_blink: nháy LED RGB bằng `StatusLed` | 🔶 |
 | M2 | LVGL trên màn ST7789, hiện chữ | ⬜ |
 | M3 | WiFi + SNTP, service `Clock`, đồng hồ trên màn | ⬜ |
 | M4 | Service `AudioOut` (phân xử loa), phát file âm thanh | ⬜ |

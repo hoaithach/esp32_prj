@@ -17,14 +17,14 @@ Project chia thành 5 component, mỗi cái trả lời một câu hỏi:
 
 Lợi ích của việc chia:
 
-- **Dùng lại:** `board_test` và `clock` dùng chung một class `Button`, không phải chép code.
+- **Dùng lại:** `led_blink` và `clock` dùng chung một class `StatusLed`, không phải chép code.
 - **Dễ sửa:** đổi chân GPIO thì chỉ sửa `bsp`; đổi cách phát loa thì chỉ sửa `drivers`.
 - **Firmware gọn:** `clock` không khai báo `net` nên không phải build phần WiFi.
 
 ## Ai dùng ai?
 
 ```
-apps/board_test  → bsp, os, drivers, services, net
+apps/led_blink   → bsp, os, drivers
 apps/clock       → bsp, os, drivers, services
 
 drivers          → os   (Button gửi sự kiện vào Queue)
